@@ -1,0 +1,41 @@
+/* Change global font and text color */
+.reveal {
+  font-family: 'Arial', sans-serif;
+  color: #222222;
+}
+
+/* Change a specific slide's background */
+.custom-bg {
+  background-color: #f0f4f8;
+}
+
+/* Create side-by-side columns */
+.two-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: left;
+}
+
+.col-left, .col-right {
+  flex: 1;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Pin text to exact coordinates on a slide */
+.top-left-text {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 24px;
+}
+
+.bottom-right-text {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 18px;
+  color: #666;
+}

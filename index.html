@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Custom Presentation</title>
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <!-- Link your custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      
+      <!-- PAGE 1: Standard Centered Slide -->
+      <section>
+        <h1>Main Title</h1>
+        <p>Subtitle goes here</p>
+      </section>
+
+      <!-- PAGE 2: Split Column Layout -->
+      <section>
+        <h2>Two-Column Layout</h2>
+        <div class="two-columns">
+          <div class="col-left">
+            <p>Text placed on the left.</p>
+          </div>
+          <div class="col-right">
+            <p>Text placed on the right.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Custom Corner Placement -->
+      <section class="custom-bg">
+        <div class="top-left-text">Pinned to Top Left</div>
+        <div class="bottom-right-text">Pinned to Bottom Right</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Load Reveal.js first, then your script.js -->
+  <script src="https://jsdelivr.net"></script>
+  <script src="script.js"></script>
+</body>
+</html>
