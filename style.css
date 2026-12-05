@@ -102,3 +102,7 @@
   background: #f8d0d0;
   border-color: #b3261e;
 }
+
+:root {
+  --r-main-font-size: 36px;
+}
