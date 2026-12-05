@@ -5,8 +5,10 @@
 }
 
 /* Change a specific slide's background */
-.custom-bg {
-  background-color: #f0f4f8;
+/* Full height so the pinned text reaches the corners.
+   (Its background color is set in index.html.) */
+.reveal .slides section.custom-bg {
+  height: 100%;
 }
 
 /* Create side-by-side columns */
