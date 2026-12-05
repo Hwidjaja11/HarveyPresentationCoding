@@ -75,3 +75,30 @@
   font-weight: bold;
   color: #1f3a5f;
 }
+
+/* ---- Multiple choice quiz ---- */
+.quiz {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.quiz button {
+  font: inherit;
+  color: #222222;
+  background: #f0f4f8;
+  border: 3px solid #1f3a5f;
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.quiz button.right {
+  background: #c8f0c8;
+  border-color: #1b7f2a;
+}
+
+.quiz button.wrong {
+  background: #f8d0d0;
+  border-color: #b3261e;
+}
