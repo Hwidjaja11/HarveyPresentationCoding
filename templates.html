@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide Templates</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <!-- Link your custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- To use a template, copy everything from <section> to </section>
+           into index.html, inside <div class="slides">. -->
+
+      <!-- TEMPLATE: TITLE -->
+      <section>
+        <h1>Presentation Title</h1>
+        <p>Your name &middot; Class &middot; Date</p>
+        <aside class="notes">Only you see this. Press S for the speaker view.</aside>
+      </section>
+
+      <!-- TEMPLATE: SECTION DIVIDER -->
+      <section data-background-color="#1f3a5f">
+        <h2>Part 1: Section Name</h2>
+      </section>
+
+      <!-- TEMPLATE: BULLETS (appear one per click) -->
+      <section>
+        <h2>Key Points</h2>
+        <ul>
+          <li class="fragment">First point</li>
+          <li class="fragment">Second point</li>
+          <li class="fragment">Third point</li>
+        </ul>
+      </section>
+
+      <!-- TEMPLATE: TWO COLUMNS / COMPARISON -->
+      <section>
+        <h2>Compare</h2>
+        <div class="two-columns">
+          <div class="col-left card">
+            <h3>Option A</h3>
+            <p>Describe it here.</p>
+          </div>
+          <div class="col-right card">
+            <h3>Option B</h3>
+            <p>Describe it here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATE: IMAGE + TEXT -->
+      <section>
+        <h2>Picture This</h2>
+        <div class="two-columns">
+          <!-- Replace this box with: <img class="col-left" src="photo.jpg" alt="Describe the photo"> -->
+          <div class="col-left image-box">Your image</div>
+          <div class="col-right">
+            <p>Explain what the picture shows.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATE: QUOTE -->
+      <section>
+        <blockquote>"Put a short, memorable quote here."</blockquote>
+        <p>Who said it</p>
+      </section>
+
+      <!-- TEMPLATE: BIG NUMBER -->
+      <section>
+        <p class="big-number">00%</p>
+        <p>What this number means</p>
+      </section>
+
+      <!-- TEMPLATE: CODE -->
+      <section>
+        <h2>Code Example</h2>
+        <pre><code class="language-javascript" data-trim data-line-numbers>
+          function greet(name) {
+            return "Hello, " + name + "!";
+          }
+        </code></pre>
+      </section>
+
+      <!-- TEMPLATE: CLOSING -->
+      <section>
+        <h2>Thank You</h2>
+        <p>Questions?</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Load Reveal.js first, then your script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

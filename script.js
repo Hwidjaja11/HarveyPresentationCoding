@@ -12,5 +12,8 @@ Reveal.initialize({
   keyboard: true,
 
   // Transition style: 'none', 'fade', 'slide', 'convex', 'concave', 'zoom'
-  transition: 'slide'
+  transition: 'slide',
+
+  // Speaker notes (press S) and code highlighting
+  plugins: [RevealNotes, RevealHighlight]
 });

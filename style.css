@@ -41,3 +41,30 @@
   font-size: 18px;
   color: #666;
 }
+
+/* ---- Slide template styles ---- */
+.reveal .col-left.card, .reveal .col-right.card {
+  background: #f0f4f8;
+}
+
+.image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border: 3px dashed #999999;
+}
+
+.reveal img.col-left {
+  min-width: 0;
+  max-height: 450px;
+  object-fit: contain;
+  background: none;
+  padding: 0;
+}
+
+.reveal .big-number {
+  font-size: 5em;
+  font-weight: bold;
+  color: #1f3a5f;
+}
