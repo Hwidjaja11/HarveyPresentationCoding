@@ -64,7 +64,7 @@ function playTitleAnimation(slide) {
   const extras = slide.querySelectorAll('.title-extra');
 
   // Reset: put every letter at a random spot, angle and spin, with no animation
-  title.classList.remove('landed');
+  title.classList.remove('landed', 'leaving');
   extras.forEach(e => e.classList.remove('show'));
   letters.forEach(letter => {
     const angle = Math.random() * Math.PI * 2;
@@ -86,4 +86,27 @@ function checkTitleSlide() {
   if (slide && slide.classList.contains('title-slide')) playTitleAnimation(slide);
 }
 Reveal.on('ready', checkTitleSlide);
-Reveal.on('slidechanged', checkTitleSlide);
+
+// Leaving the title slide: letters scatter off in random directions
+function playTitleExit(slide) {
+  const title = slide.querySelector('.fly-in');
+  if (!title) return;
+  title.querySelectorAll('.letter').forEach(letter => {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 300 + Math.random() * 500;
+    letter.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+    letter.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+    letter.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    letter.style.setProperty('--delay', Math.random() * 0.2 + 's');
+  });
+  slide.querySelectorAll('.title-extra').forEach(e => e.classList.remove('show'));
+  title.classList.remove('landed');
+  title.classList.add('leaving');
+}
+
+Reveal.on('slidechanged', function (event) {
+  if (event.previousSlide && event.previousSlide.classList.contains('title-slide')) {
+    playTitleExit(event.previousSlide);
+  }
+  checkTitleSlide();
+});

@@ -135,3 +135,10 @@
 .title-extra.show {
   opacity: 1;
 }
+
+/* Letters scatter away when leaving the title slide */
+.leaving .letter {
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.4),
+              opacity 0.7s ease 0.1s;
+  transition-delay: var(--delay, 0s);
+}
