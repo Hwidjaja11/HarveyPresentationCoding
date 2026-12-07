@@ -142,3 +142,12 @@
               opacity 0.7s ease 0.1s;
   transition-delay: var(--delay, 0s);
 }
+
+/* ---- Rigid snap animation (slide 2) ---- */
+.snap-extra {
+  visibility: hidden;
+}
+
+.snap-extra.snap-show {
+  visibility: visible;
+}

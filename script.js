@@ -83,9 +83,67 @@ function playTitleAnimation(slide) {
 
 function checkTitleSlide() {
   const slide = Reveal.getCurrentSlide();
-  if (slide && slide.classList.contains('title-slide')) playTitleAnimation(slide);
+  if (!slide) return;
+  if (slide.classList.contains('title-slide')) playTitleAnimation(slide);
+  if (slide.classList.contains('snap-slide')) playSnapIn(slide);
 }
 Reveal.on('ready', checkTitleSlide);
+
+// Rigid "teleporting" animation: letters jump between random spots with no
+// smooth motion, at 90 degree angles, then snap into place
+let snapTimers = [];
+const HOP = 110; // milliseconds each letter stays at a spot
+
+function later(fn, ms) { snapTimers.push(setTimeout(fn, ms)); }
+
+function snapPos() {
+  return {
+    x: (Math.round(Math.random() * 10) - 5) * 100,
+    y: (Math.round(Math.random() * 6) - 3) * 100,
+    r: Math.floor(Math.random() * 4) * 90
+  };
+}
+
+// state: 'final' (in place), 'hidden', or a position from snapPos()
+function setLetter(letter, state) {
+  letter.style.opacity = state === 'hidden' ? 0 : 1;
+  letter.style.transform = (state === 'final' || state === 'hidden') ? 'none'
+    : 'translate(' + state.x + 'px, ' + state.y + 'px) rotate(' + state.r + 'deg)';
+}
+
+function playSnapIn(slide) {
+  snapTimers.forEach(clearTimeout);
+  snapTimers = [];
+  const title = slide.querySelector('.snap-in');
+  if (!title.querySelector('.letter')) splitLetters(title);
+  const letters = title.querySelectorAll('.letter');
+  const extras = slide.querySelectorAll('.snap-extra');
+
+  extras.forEach(e => e.classList.remove('snap-show'));
+  letters.forEach((letter, i) => {
+    setLetter(letter, 'hidden');
+    const start = i * 70 + Math.random() * 150;
+    for (let hop = 0; hop < 3; hop++) {
+      later(() => setLetter(letter, snapPos()), start + hop * HOP);
+    }
+    later(() => setLetter(letter, 'final'), start + 3 * HOP);
+  });
+  later(() => extras.forEach(e => e.classList.add('snap-show')), letters.length * 70 + 900);
+}
+
+function playSnapOut(slide) {
+  snapTimers.forEach(clearTimeout);
+  snapTimers = [];
+  const letters = slide.querySelectorAll('.snap-in .letter');
+  slide.querySelectorAll('.snap-extra').forEach(e => e.classList.remove('snap-show'));
+  letters.forEach((letter, i) => {
+    const start = i * 30;
+    for (let hop = 0; hop < 2; hop++) {
+      later(() => setLetter(letter, snapPos()), start + hop * HOP);
+    }
+    later(() => setLetter(letter, 'hidden'), start + 2 * HOP);
+  });
+}
 
 // Leaving the title slide: letters scatter off in random directions
 function playTitleExit(slide) {
@@ -107,6 +165,9 @@ function playTitleExit(slide) {
 Reveal.on('slidechanged', function (event) {
   if (event.previousSlide && event.previousSlide.classList.contains('title-slide')) {
     playTitleExit(event.previousSlide);
+  }
+  if (event.previousSlide && event.previousSlide.classList.contains('snap-slide')) {
+    playSnapOut(event.previousSlide);
   }
   checkTitleSlide();
 });
