@@ -34,3 +34,56 @@ document.addEventListener('click', function (event) {
   // So the space bar goes to the next slide instead of re-clicking
   button.blur();
 });
+
+// Title animation: letters fly in from random directions and angles, then settle
+function splitLetters(el) {
+  const text = el.textContent;
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  text.split(' ').forEach((word, w, words) => {
+    const wordSpan = document.createElement('span');
+    wordSpan.className = 'word';
+    wordSpan.setAttribute('aria-hidden', 'true');
+    [...word].forEach(ch => {
+      const letter = document.createElement('span');
+      letter.className = 'letter';
+      letter.textContent = ch;
+      wordSpan.appendChild(letter);
+    });
+    el.appendChild(wordSpan);
+    if (w < words.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+}
+
+function playTitleAnimation(slide) {
+  const title = slide.querySelector('.fly-in');
+  if (!title) return;
+  if (!title.querySelector('.letter')) splitLetters(title);
+
+  const letters = title.querySelectorAll('.letter');
+  const extras = slide.querySelectorAll('.title-extra');
+
+  // Reset: put every letter at a random spot, angle and spin, with no animation
+  title.classList.remove('landed');
+  extras.forEach(e => e.classList.remove('show'));
+  letters.forEach(letter => {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 300 + Math.random() * 500;
+    letter.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+    letter.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+    letter.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    letter.style.setProperty('--delay', Math.random() * 0.5 + 's');
+  });
+  void title.offsetWidth; // let the browser apply the reset
+
+  // Fly into place
+  title.classList.add('landed');
+  extras.forEach((e, i) => setTimeout(() => e.classList.add('show'), 1800 + i * 400));
+}
+
+function checkTitleSlide() {
+  const slide = Reveal.getCurrentSlide();
+  if (slide && slide.classList.contains('title-slide')) playTitleAnimation(slide);
+}
+Reveal.on('ready', checkTitleSlide);
+Reveal.on('slidechanged', checkTitleSlide);
