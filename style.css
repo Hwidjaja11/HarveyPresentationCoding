@@ -212,3 +212,67 @@
 .gallery figcaption {
   font-size: 0.6em;
 }
+
+/* ---- Text templates and small text ---- */
+/* Use class="small", "tiny" or "muted" on any text */
+.reveal .small { font-size: 0.7em; }
+.reveal .tiny { font-size: 0.5em; }
+.reveal .muted { color: #666666; }
+
+.reveal .eyebrow {
+  font-size: 0.5em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1f3a5f;
+  margin: 0 0 10px;
+}
+
+.reveal .statement {
+  font-size: 1.6em;
+  line-height: 1.2;
+}
+
+.reveal ol.agenda {
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1.8;
+}
+
+.reveal ul.nested ul {
+  font-size: 0.8em;
+  color: #555555;
+}
+
+.reveal dl.terms {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 14px 30px;
+  font-size: 0.75em;
+  text-align: left;
+}
+
+.reveal dl.terms dt {
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.reveal dl.terms dd {
+  margin: 0;
+}
+
+.reveal .footnote {
+  font-size: 0.45em;
+  color: #666666;
+  margin-top: 40px;
+}
+
+.reveal ul.sources {
+  font-size: 0.5em;
+}
+
+.reveal mark {
+  background: #ffe08a;
+  color: #222222;
+  padding: 0 8px;
+  border-radius: 4px;
+}
