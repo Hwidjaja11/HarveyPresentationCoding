@@ -8,11 +8,20 @@
      anim-type   typewriter
      anim-drop   letters drop in from above with a bounce
 
+   ENERGETIC TEXT:
+     anim-bounce   letters hop up from below with two bounces
+     anim-jelly    letters pop in big and wobble like jelly
+     anim-glitch   digital jitter, then locks into place
+     anim-spin     letters spin in from nothing
+     anim-slam     letters slam down from huge, in rigid steps
+     anim-scramble random symbols flip into the real letters
+
    BLOCKS (the whole element, use on anything):
      anim-fade   fades in
      anim-pop    appears instantly
      anim-rise   rises up while fading in
      anim-zoom   grows in from small
+     anim-spring springs in with a bouncy overshoot
 
    Items play top to bottom, one after another. To choose when an
    item starts, add data-delay="500" (milliseconds after the slide
@@ -21,7 +30,8 @@
    leaving animation (data-transition="none" hides the slide at once).
    ============================================================ */
 
-.anim-fly, .anim-snap, .anim-type, .anim-drop {
+.anim-fly, .anim-snap, .anim-type, .anim-drop,
+.anim-bounce, .anim-jelly, .anim-glitch, .anim-spin, .anim-slam, .anim-scramble {
   display: block;
   /* Keeps flying letters from changing where Reveal centers the slide */
   contain: layout;
@@ -37,13 +47,13 @@
   opacity: 0;
 }
 
-.anim-fade, .anim-pop, .anim-rise, .anim-zoom {
+.anim-fade, .anim-pop, .anim-rise, .anim-zoom, .anim-spring {
   opacity: 0;
 }
 
 /* People who turn off motion in their device settings see plain text */
 @media (prefers-reduced-motion: reduce) {
-  .letter, .anim-fade, .anim-pop, .anim-rise, .anim-zoom {
+  .letter, .anim-fade, .anim-pop, .anim-rise, .anim-zoom, .anim-spring {
     opacity: 1 !important;
   }
 }
