@@ -213,6 +213,28 @@
   font-size: 0.6em;
 }
 
+/* Heading pinned to the top left, slightly inset */
+.reveal .slides section.pin-top {
+  height: 100%;
+}
+
+.reveal .heading-top-left {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  margin: 0;
+  text-align: left;
+}
+
+/* Keeps the rest of the slide centered */
+.reveal .center-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 /* ---- Text templates and small text ---- */
 /* Use class="small", "tiny" or "muted" on any text */
 .reveal .small { font-size: 0.7em; }
@@ -276,3 +298,4 @@
   padding: 0 8px;
   border-radius: 4px;
 }
+
