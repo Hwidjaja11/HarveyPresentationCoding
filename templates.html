@@ -216,32 +216,80 @@
         <p class="quiz-result" aria-live="polite">&nbsp;</p>
       </section>
 
-      <!-- TEMPLATE: ANIMATED TEXT (letters fly in)
-           Other text animations: anim-snap, anim-type, anim-drop.
-           Other block animations: anim-fade, anim-pop, anim-rise, anim-zoom.
-           Animations are listed at the top of animations.css. -->
+      <!-- ANIMATION PREVIEWS: one slide per animation class.
+           Go to a slide to watch it, leave to see the outro, come back to replay.
+           Copy a class onto your own slides. All are listed in animations.css. -->
+      <!-- ANIMATION PREVIEW: anim-fly -->
       <section data-transition="fade">
+        <p><small><code>class="anim-fly"</code></small></p>
         <h2 class="anim-fly">Letters fly in</h2>
-        <p class="anim-fade">Then this fades in</p>
+        <p><small>from random angles, then settle</small></p>
       </section>
 
-      <!-- TEMPLATE: ANIMATED TEXT (rigid, teleporting) -->
+      <!-- ANIMATION PREVIEW: anim-snap -->
       <section data-transition="fade">
+        <p><small><code>class="anim-snap"</code></small></p>
         <h2 class="anim-snap">Rigid and teleporting</h2>
-        <p class="anim-pop">Then this pops in</p>
+        <p><small>jumps between spots at 90 degree angles</small></p>
       </section>
 
-      <!-- TEMPLATE: ANIMATED TEXT (typewriter) -->
-      <section>
+      <!-- ANIMATION PREVIEW: anim-type -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-type"</code></small></p>
         <h2 class="anim-type">Typed out letter by letter</h2>
-        <p class="anim-rise">Then this rises up</p>
+        <p><small>like a typewriter</small></p>
       </section>
 
-      <!-- TEMPLATE: ANIMATED TEXT (drop in) -->
-      <section>
+      <!-- ANIMATION PREVIEW: anim-drop -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-drop"</code></small></p>
         <h2 class="anim-drop">Dropping in</h2>
-        <p class="anim-zoom">Then this zooms in</p>
-        <p class="anim-fade" data-delay="3000">This one waits for data-delay="3000"</p>
+        <p><small>letters fall in with a bounce</small></p>
+      </section>
+
+      <!-- ANIMATION PREVIEW: anim-fade -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-fade"</code></small></p>
+        <h2>Block animation</h2>
+        <div class="callout anim-fade">
+          <p>This box fades in</p>
+        </div>
+      </section>
+
+      <!-- ANIMATION PREVIEW: anim-pop -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-pop"</code></small></p>
+        <h2>Block animation</h2>
+        <div class="callout anim-pop">
+          <p>This box pops in</p>
+        </div>
+      </section>
+
+      <!-- ANIMATION PREVIEW: anim-rise -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-rise"</code></small></p>
+        <h2>Block animation</h2>
+        <div class="callout anim-rise">
+          <p>This box rises up</p>
+        </div>
+      </section>
+
+      <!-- ANIMATION PREVIEW: anim-zoom -->
+      <section data-transition="fade">
+        <p><small><code>class="anim-zoom"</code></small></p>
+        <h2>Block animation</h2>
+        <div class="callout anim-zoom">
+          <p>This box zooms in</p>
+        </div>
+      </section>
+
+      <!-- ANIMATION PREVIEW: data-delay (choose when an item starts) -->
+      <section data-transition="fade">
+        <p><small><code>data-delay="1000"</code> starts an item 1 second after the slide appears</small></p>
+        <h2 class="anim-type">Timing</h2>
+        <p class="anim-fade" data-delay="1000">Starts at 1 second</p>
+        <p class="anim-fade" data-delay="2000">Starts at 2 seconds</p>
+        <p class="anim-fade" data-delay="3000">Starts at 3 seconds</p>
       </section>
 
       <!-- TEMPLATE: CLOSING -->
