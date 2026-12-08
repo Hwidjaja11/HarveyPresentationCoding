@@ -23,7 +23,8 @@
     };
   }
   const STEPPED = 'steps(1, end)';
-  const HOLD = 110; // snap: milliseconds spent at each spot
+  const HOLD = 110; // snap: milliseconds spent at each spot going in
+  const OUT_HOLD = 75; // ...and going out (quicker)
 
   // Each returns { kf: keyframes, opt: timing } for letter i of n
   const TEXT_IN = {
@@ -63,7 +64,7 @@
         { transform: 'none', opacity: 0, offset: 2 / 3 },
         { transform: 'none', opacity: 0, offset: 1 }
       ],
-      opt: { duration: 3 * HOLD, delay: i * 30 }
+      opt: { duration: 3 * OUT_HOLD, delay: i * 20 }
     }),
     'anim-type': (i, n) => ({
       kf: [{ opacity: 1 }, { opacity: 0 }],

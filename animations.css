@@ -17,6 +17,8 @@
    Items play top to bottom, one after another. To choose when an
    item starts, add data-delay="500" (milliseconds after the slide
    appears). Everything plays out again when you leave the slide.
+   Tip: give a slide data-transition="fade" so you can see the
+   leaving animation (data-transition="none" hides the slide at once).
    ============================================================ */
 
 .anim-fly, .anim-snap, .anim-type, .anim-drop {
