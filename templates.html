@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
   <!-- Link your custom CSS -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
 </head>
 <body>
   <div class="reveal">
@@ -101,6 +102,34 @@
         <p class="quiz-result" aria-live="polite">&nbsp;</p>
       </section>
 
+      <!-- TEMPLATE: ANIMATED TEXT (letters fly in)
+           Other text animations: anim-snap, anim-type, anim-drop.
+           Other block animations: anim-fade, anim-pop, anim-rise, anim-zoom.
+           Animations are listed at the top of animations.css. -->
+      <section data-transition="fade">
+        <h2 class="anim-fly">Letters fly in</h2>
+        <p class="anim-fade">Then this fades in</p>
+      </section>
+
+      <!-- TEMPLATE: ANIMATED TEXT (rigid, teleporting) -->
+      <section data-transition="none">
+        <h2 class="anim-snap">Rigid and teleporting</h2>
+        <p class="anim-pop">Then this pops in</p>
+      </section>
+
+      <!-- TEMPLATE: ANIMATED TEXT (typewriter) -->
+      <section>
+        <h2 class="anim-type">Typed out letter by letter</h2>
+        <p class="anim-rise">Then this rises up</p>
+      </section>
+
+      <!-- TEMPLATE: ANIMATED TEXT (drop in) -->
+      <section>
+        <h2 class="anim-drop">Dropping in</h2>
+        <p class="anim-zoom">Then this zooms in</p>
+        <p class="anim-fade" data-delay="3000">This one waits for data-delay="3000"</p>
+      </section>
+
       <!-- TEMPLATE: CLOSING -->
       <section>
         <h2>Thank You</h2>
@@ -115,5 +144,6 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
   <script src="script.js"></script>
+  <script src="animations.js"></script>
 </body>
 </html>

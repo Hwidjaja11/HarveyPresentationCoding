@@ -1,0 +1,47 @@
+/* ============================================================
+   ANIMATION TEMPLATES - just add a class to an element.
+   (animations.js makes them play. See templates.html for examples.)
+
+   TEXT (letter by letter, use on headings and paragraphs):
+     anim-fly    letters fly in from random angles, then settle
+     anim-snap   rigid, teleporting letters at 90 degree angles
+     anim-type   typewriter
+     anim-drop   letters drop in from above with a bounce
+
+   BLOCKS (the whole element, use on anything):
+     anim-fade   fades in
+     anim-pop    appears instantly
+     anim-rise   rises up while fading in
+     anim-zoom   grows in from small
+
+   Items play top to bottom, one after another. To choose when an
+   item starts, add data-delay="500" (milliseconds after the slide
+   appears). Everything plays out again when you leave the slide.
+   ============================================================ */
+
+.anim-fly, .anim-snap, .anim-type, .anim-drop {
+  display: block;
+  /* Keeps flying letters from changing where Reveal centers the slide */
+  contain: layout;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.anim-fade, .anim-pop, .anim-rise, .anim-zoom {
+  opacity: 0;
+}
+
+/* People who turn off motion in their device settings see plain text */
+@media (prefers-reduced-motion: reduce) {
+  .letter, .anim-fade, .anim-pop, .anim-rise, .anim-zoom {
+    opacity: 1 !important;
+  }
+}

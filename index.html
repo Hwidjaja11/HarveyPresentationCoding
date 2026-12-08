@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
   <!-- Link your custom CSS -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
 </head>
 <body>
   <div class="reveal">
@@ -18,19 +19,19 @@
       <section data-background-color="#000000"></section>
 
       <!-- PAGE 1: Title slide (letters fly into place) -->
-      <section class="title-slide" data-transition="fade">
-        <h1 class="fly-in">Coding Languages</h1>
-        <p class="title-extra"><em>The words behind our digital world</em></p>
-        <p class="title-extra">Presented by Harvey Widjaja</p>
+      <section data-transition="fade">
+        <h1 class="anim-fly">Coding Languages</h1>
+        <p class="anim-fade"><em>The words behind our digital world</em></p>
+        <p class="anim-fade">Presented by Harvey Widjaja</p>
         <aside class="notes">
           Only you see this reminder when you press S!
         </aside>
       </section>
 
       <!-- PAGE 2: Split Column Layout -->
-      <section class="snap-slide" data-transition="none">
-        <h2 class="snap-in">Two-Column Layout</h2>
-        <div class="two-columns snap-extra">
+      <section data-transition="none">
+        <h2 class="anim-snap">Two-Column Layout</h2>
+        <div class="two-columns anim-pop">
           <div class="col-left">
             <p>Text placed on the left.</p>
           </div>
@@ -66,5 +67,6 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
   <script src="script.js"></script>
+  <script src="animations.js"></script>
 </body>
 </html>
